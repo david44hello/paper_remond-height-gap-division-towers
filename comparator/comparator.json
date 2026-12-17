@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "RemondHeightGap",
+  "definition_names": [],
+  "theorem_names": [
+    "RemondHeightGap.sec3_annihilation",
+    "RemondHeightGap.sec3_lemma",
+    "RemondHeightGap.sec6_1_lemma",
+    "RemondHeightGap.sec8_2_binomial_step",
+    "RemondHeightGap.sec8_2_depth_one",
+    "RemondHeightGap.sec8_3_choice_of_N",
+    "RemondHeightGap.sec8_3_vandermonde_bound",
+    "RemondHeightGap.sec8_3_moving_case",
+    "RemondHeightGap.sec8_3_combine"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
