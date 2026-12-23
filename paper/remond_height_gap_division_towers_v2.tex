@@ -24,13 +24,15 @@
 \subjclass[2020]{Primary 11G50; Secondary 11G10, 11R32, 11S15}
 \keywords{Weil height, N\'eron--Tate height, Lehmer problem, Bogomolov property, R\'emond's conjecture, division points, radical extensions, Kummer theory, $p$-adic Lie extensions, ramification}
 
+\usepackage{xurl}
+\dimen\footins=9.2in
 \begin{document}
 
 \maketitle
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize First version: December 17, 2026. This version: December 17, 2026.
+\footnotesize \href{https://doi.org/10.5281/zenodo.25322259}{December 17, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/GQEKW.FZBEM}{mathpreprints.org/GQEKW.FZBEM}
 \end{center}
 \vspace{0.5\baselineskip}
 
@@ -39,9 +41,17 @@ Let $K$ be a number field, $\Gamma$ a finitely generated subgroup of its multipl
 
 More generally, for a product of an abelian variety and a split torus, we prove that R\'emond's height gap over the full torsion field and each of its finite extensions implies the corresponding gap after adjoining all $S$-division points of any finitely generated subgroup, in every finite extension of the resulting field. The exceptional group is the full division hull after closing under geometric endomorphisms. The conclusion holds unconditionally for CM abelian varieties and for powers of any elliptic curve over the rationals, also with split torus factors. We allow every torsion order throughout. Only division of the nontorsion generators is restricted to $S$.
 
-High inertia detects motion modulo torsion. We extend a translation cocycle across one ramification step at bounded cost by restriction and corestriction. At bounded depth, short additive relations in the Galois orbit of a Kummer homomorphism force descent modulo torsion. A trace argument gives the relative degree bound. Selected steps of the proofs are formalized in Lean.\footnotemark
+High inertia detects motion modulo torsion. We extend a translation cocycle across one ramification step at bounded cost by restriction and corestriction. At bounded depth, short additive relations in the Galois orbit of a Kummer homomorphism force descent modulo torsion. A trace argument gives the relative degree bound.\footnotemark[2]
 \end{abstract}
-\footnotetext{Theorems I and II are not formalized. Both use higher ramification and $p$-adic Lie theory beyond the current scope of Mathlib. The $p$-primary cocycle extension in Section 3, the orbit lemma of Section 6.1, the Vandermonde height bound and selected depth and exponent estimates in Section 8 are proved in Lean 4 and checked with lake comparator using nanoda 0.4.32. Lean source: \url{https://github.com/david44hello/paper_remond-height-gap-division-towers/tree/v1/lean}}
+{\renewcommand{\footnotesize}{\fontsize{5.8}{6.6}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_remond-height-gap-division-towers/tree/main/timestamps}{timestamp proofs} on GitHub):
+\leftmargini=2\labelsep\begin{itemize}\raggedright
+\item \textbf{2026-12-17, 21:44 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25322259}{doi:10.5281/zenodo.25322259} (latest \href{https://doi.org/10.5281/zenodo.25322258}{25322258}) $\cdot$ \href{https://github.com/david44hello/paper_remond-height-gap-division-towers/tree/v1}{GitHub v1} $\cdot$ \href{https://hexagonmath.org/2612.03682}{Hexagon 2612.03682}
+\item \textbf{2026-12-23, 13:50 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25567897}{doi:10.5281/zenodo.25567897} $\cdot$ \href{https://github.com/david44hello/paper_remond-height-gap-division-towers/tree/v2}{GitHub v2}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_remond-height-gap-division-towers/tree/v1/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 6 of 9 checked statements are proved unconditionally (the annihilation step and $p$-primary continuous cocycle extension~(5) for a discrete $p$-primary module with finite-image cocycle in~Section~3, the uniform $p$-adic matrix orbit lemma of~Section~6.1, the binomial valuation step and depth-one powering bound in~Section~8.2, and the Vandermonde Weil-height bound in~Section~8.3), and 3 (the parameter-choice deduction of the Vandermonde bound, the moving-case bound, and the three-case combination for~(2) in~Section~8.3) are proved from unformalized paper inequalities established in~Section~8 of this paper (the $N$-parameter Vandermonde inequality, the moving-case relation~(13) with the Vandermonde bound at $\delta = c/D$, and the three case bounds of~Section~8), passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorems~I and~II themselves, abelian varieties, N\'eron--Tate heights, higher ramification groups, $p$-adic Lie theory, Raynaud uniformization, prime-to-$p$ cocycle vanishing, and the rank-zero transfer are not formalized as stated.}
+}
+\setcounter{footnote}{2}
 
 \setcounter{tocdepth}{1}
 \tableofcontents
@@ -433,7 +443,7 @@ For any nontorsion \(\alpha\) with the disc condition at proportion \(\delta\), 
 Take \(N=\lceil C\delta^{-1}\log(2/\delta)\rceil\) with \(C\) large depending on the place and field. The negative term is at most half the positive one uniformly for \(0<\delta\le1\). Thus \(h(\alpha)\ge c\delta^2/\log(2/\delta)\). In (13) take \(\delta=c/D\) with \(0<c\le p^{-b}\), so \(\delta\le1\) and \(\log(2/\delta)\asymp\log(2D)\) even at \(D=1\). This gives \(d\ge c'/(D^4\log(2D))\). Minimize the constants over the finitely many places used and combine with \S{}8.1. This proves Theorem II. Nothing in the argument bounds the constants for increasing prime sets. In the moving case one factor of \(D\) comes from centering, one from powering, and two from the quadratic dependence on the proportion left by choosing a single partner. The relative exponent is not expected to be sharp.
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{CDPT26}
 \raggedright

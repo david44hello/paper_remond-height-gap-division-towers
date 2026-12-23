@@ -1,9 +1,11 @@
 # Rémond's (2017) Height Gap Conjecture Proved for Radical Towers at Finitely Many Primes
 
-**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v1` (December 17, 2026)
-
-This repository contains the frozen manuscript (`v1`), public LaTeX source, and Lean 4 formalization companion (`lean/` and `comparator/`) for *Rémond's (2017) Height Gap Conjecture Proved for Radical Towers at Finitely Many Primes*.
+**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** v2  
+**Permanent record:** https://mathpreprints.org/GQEKW.FZBEM  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25567897  
+**Zenodo (all versions):** https://doi.org/10.5281/zenodo.25322258  
+**Hexagon:** https://hexagonmath.org/2612.03682  
 
 ## Summary
 
@@ -11,17 +13,14 @@ For a number field `K`, a finitely generated subgroup `Γ ⊂ K^×`, and any fin
 
 ## Repository Contents
 
-| Path | Description |
-| --- | --- |
-| `paper/remond_height_gap_division_towers_v1.pdf` | Frozen `v1` manuscript PDF (15 pages) |
-| `paper/remond_height_gap_division_towers.tex` | Public LaTeX source for `v1` |
-| `lean/` | Pure-Mathlib Lean 4 (`v4.35.0`) formalization (`RemondHeightGap`, `9` unconditional `PROVED` declarations across `12` `.lean` files, `0` custom axioms) |
-| `comparator/` | Sandboxed `lake comparator` challenge file (`Challenge.lean`), configuration (`comparator.json`), and verification guide (`nanoda 0.4.32`) |
-| `SHA256SUMS` | SHA-256 checksums for the manuscript, source, repository metadata, and frozen statement digest |
+- `paper/remond_height_gap_division_towers_v2.pdf` — Frozen `v2` manuscript PDF (15 pages).
+- `paper/remond_height_gap_division_towers_v2.tex` — Public LaTeX source for `v2`.
+- `lean/`, `comparator/` — Pure-Mathlib Lean 4 companion and `lake comparator` challenge harness (pinned at tag [`v1`](https://github.com/david44hello/paper_remond-height-gap-division-towers/tree/v1/lean), Apache License 2.0).
+- Earlier release: tag [`v1`](https://github.com/david44hello/paper_remond-height-gap-division-towers/tree/v1).
 
-## Lean 4 Verification Scope
+## Lean 4 Verification
 
-- **Scope (`9` unconditional `PROVED` declarations, `0` conditional `PROVED GIVEN`, `0` custom axioms; Theorems I and II kept in paper):** Selected steps of the proofs are verified in Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) and checked with `lake comparator` using `nanoda 0.4.32`, including the `p`-primary cocycle extension in Section 3, the uniform `GL_r(ℤ_p)` orbit lemma of Section 6.1, and the unconditional Vandermonde Weil-height bound and selected depth and exponent estimates in Section 8. See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), and [`comparator/README.md`](comparator/README.md) for verification instructions and theorem-by-theorem mappings.
+Lean 4 source: https://github.com/david44hello/paper_remond-height-gap-division-towers/tree/v1/lean (checked with `lake comparator` using `nanoda` 0.4.32). 6 of 9 checked statements are proved unconditionally (the annihilation step and p-primary continuous cocycle extension (5) for a discrete p-primary module with finite-image cocycle in Section 3, the uniform p-adic matrix orbit lemma of Section 6.1, the binomial valuation step and depth-one powering bound in Section 8.2, and the Vandermonde Weil-height bound in Section 8.3), and 3 (the parameter-choice deduction of the Vandermonde bound, the moving-case bound, and the three-case combination for (2) in Section 8.3) are proved from unformalized paper inequalities established in Section 8 of this paper (the N-parameter Vandermonde inequality, the moving-case relation (13) with the Vandermonde bound at δ = c/D, and the three case bounds of Section 8), passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorems I and II themselves, abelian varieties, Néron–Tate heights, higher ramification groups, p-adic Lie theory, Raynaud uniformization, prime-to-p cocycle vanishing, and the rank-zero transfer are not formalized as stated.
 
 ## How to Verify
 
